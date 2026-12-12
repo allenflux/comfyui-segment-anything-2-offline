@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-segment-anything-2-offline"
+description = "Offline-ready, memory-guarded repackaging of ComfyUI-segment-anything-2 with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.3"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-segment-anything-2-offline"
+Upstream = "https://github.com/kijai/ComfyUI-segment-anything-2"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI-segment-anything-2 (Offline)"
+Icon = ""
