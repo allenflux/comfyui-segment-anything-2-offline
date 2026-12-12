@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-segment-anything-2-offline"
 description = "Offline-ready, memory-guarded repackaging of ComfyUI-segment-anything-2 with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
-version = "1.0.3"
+version = "1.0.4"
 license = { file = "LICENSE" }
 dependencies = []
 
