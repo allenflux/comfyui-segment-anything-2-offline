@@ -1,3 +1,54 @@
+# segment anything 2
+
+用 SAM 2 从单张图或视频里分离目标，支持自动分割、坐标提示和视频追踪。可以把 Florence2 的检测结果转换为坐标，也可以在跟踪偏离时补点修正遮罩。
+
+[节点索引](#catalog)　·　[示例工作流 ↗](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/090-sam2-bbox-center.json)　·　[打包说明](PACKAGING.md)　·　[许可协议](LICENSE)　·　[原版说明](#original)
+
+## 使用示例
+
+```mermaid
+flowchart LR
+    A["载入视频与分割模型"] --> B["在首帧标记主体"] --> C["跟踪目标并补点修正"] --> D["预览逐帧遮罩"]
+    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
+    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
+    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+```
+
+## 安装与定位
+
+接口参考版本 **1.0.6**　·　**6** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
+
+在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+
+```bash
+comfy node install comfyui-segment-anything-2-offline@1.0.6 --mode local --no-deps --exit-on-fail
+```
+
+重启 ComfyUI 后，在画布上双击并搜索 **(Down)Load SAM2Model**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+
+<a name="catalog"></a>
+
+## 节点索引
+
+点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+
+| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
+|:---|:---|---:|:---|
+| [(Down)Load SAM2Model](docs-cn/ports-01.md#node-1) | `DownloadAndLoadSAM2Model` | 4 / 0 | `SAM2MODEL` |
+| [Florence2 Coordinates](docs-cn/ports-01.md#node-2) | `Florence2toCoordinates` | 3 / 0 | `STRING` · `BBOX` |
+| [Sam2AutoSegmentation](docs-cn/ports-01.md#node-3) | `Sam2AutoSegmentation` | 16 / 0 | `MASK` · `IMAGE` · `BBOX` |
+| [Sam2Segmentation](docs-cn/ports-01.md#node-4) | `Sam2Segmentation` | 3 / 5 | `MASK` |
+| [Sam2VideoSegmentation](docs-cn/ports-01.md#node-5) | `Sam2VideoSegmentation` | 3 / 0 | `MASK` |
+| [Sam2VideoSegmentationAddPoints](docs-cn/ports-01.md#node-6) | `Sam2VideoSegmentationAddPoints` | 4 / 3 | `SAM2MODEL` · `SAM2INFERENCESTATE` |
+
+<a name="original"></a>
+
+## 原版说明
+
+<details>
+<summary>展开查看原有文档、来源与版本说明</summary>
+
 # comfyui-segment-anything-2-offline
 
 Offline-ready, memory-guarded repackaging of [ComfyUI-segment-anything-2](https://github.com/kijai/ComfyUI-segment-anything-2) (`unknown`) for air-gapped ComfyUI deployments and memory-bounded containers.
@@ -10,3 +61,6 @@ Offline-ready, memory-guarded repackaging of [ComfyUI-segment-anything-2](https:
 - **CPU-only & headless safety**: Guarded `0` `torch.cuda.empty_cache()` call(s) and `0` top-level `PromptServer.instance` reference(s).
 - **Local static assets**: all local / no remote runtime assets; stripped `0` remote `<img>` tag(s) from node descriptions.
 - **Built-in offline fallbacks**: none required.
+
+
+</details>
