@@ -1,4 +1,4 @@
-# ComfyUI-segment-anything-2 · 接线图册
+# Segment Anything 2 · 接线图册
 
 [返回节点索引](../readme.md#catalog)
 
@@ -17,15 +17,7 @@
 
 工作流标识 `DownloadAndLoadSAM2Model`　·　菜单 `SAM2`
 
-```mermaid
-flowchart LR
-    N["(Down)Load SAM2Model"]
-    A["device · COMBO<br/>model · COMBO<br/>precision · COMBO<br/>segmentor · COMBO"] -->|必填| N
-    N -->|输出| Z["sam2_model · SAM2MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![(Down)Load SAM2Model · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -41,15 +33,7 @@ flowchart LR
 
 工作流标识 `Florence2toCoordinates`　·　菜单 `SAM2`
 
-```mermaid
-flowchart LR
-    N["Florence2 Coordinates"]
-    A["batch · BOOLEAN<br/>data · JSON<br/>index · STRING"] -->|必填| N
-    N -->|输出| Z["center_coordinates · STRING<br/>bboxes · BBOX"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Florence2 Coordinates · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -65,15 +49,7 @@ flowchart LR
 
 工作流标识 `Sam2AutoSegmentation`　·　菜单 `SAM2`
 
-```mermaid
-flowchart LR
-    N["Sam2AutoSegmentation"]
-    A["box_nms_thresh · FLOAT<br/>crop_n_layers · INT<br/>crop_n_points_downscale_factor · INT<br/>crop_nms_thresh · FLOAT<br/>另有 12 项"] -->|必填| N
-    N -->|输出| Z["mask · MASK<br/>segmented_image · IMAGE<br/>bbox · BBOX"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Sam2AutoSegmentation · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -103,17 +79,7 @@ flowchart LR
 
 工作流标识 `Sam2Segmentation`　·　菜单 `SAM2`
 
-```mermaid
-flowchart LR
-    N["Sam2Segmentation"]
-    A["image · IMAGE<br/>keep_model_loaded · BOOLEAN<br/>sam2_model · SAM2MODEL"] -->|必填| N
-    B["bboxes · BBOX<br/>coordinates_negative · STRING<br/>coordinates_positive · STRING<br/>individual_objects · BOOLEAN<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Sam2Segmentation · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -133,15 +99,7 @@ flowchart LR
 
 工作流标识 `Sam2VideoSegmentation`　·　菜单 `SAM2`
 
-```mermaid
-flowchart LR
-    N["Sam2VideoSegmentation"]
-    A["inference_state · SAM2INFERENCESTATE<br/>keep_model_loaded · BOOLEAN<br/>sam2_model · SAM2MODEL"] -->|必填| N
-    N -->|输出| Z["mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Sam2VideoSegmentation · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -156,17 +114,7 @@ flowchart LR
 
 工作流标识 `Sam2VideoSegmentationAddPoints`　·　菜单 `SAM2`
 
-```mermaid
-flowchart LR
-    N["Sam2VideoSegmentationAddPoints"]
-    A["coordinates_positive · STRING<br/>frame_index · INT<br/>object_index · INT<br/>sam2_model · SAM2MODEL"] -->|必填| N
-    B["coordinates_negative · STRING<br/>image · IMAGE<br/>prev_inference_state · SAM2INFERENCESTATE"] -->|可选| N
-    N -->|输出| Z["sam2_model · SAM2MODEL<br/>inference_state · SAM2INFERENCESTATE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Sam2VideoSegmentationAddPoints · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
